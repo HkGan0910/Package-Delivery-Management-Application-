@@ -1,0 +1,165 @@
+<div>
+    @if(packages.length > 0){
+    <div class="container mt-6 py-5">
+        <div class="card">
+            <div class="card-body">
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>
+                                id
+                            </th>
+                            <th>
+                                Title
+                            </th>
+                            <th>
+                                Weight
+                            </th>
+                            <th>
+                                Destination
+                            </th>
+                            <th>
+                                Description
+                            </th>
+                            <th>
+                                is Allocated?
+                            </th>
+                            <th>
+                                Driver ID
+                            </th>
+                            <th>
+                                Delete
+                            </th>
+                            <th>
+                                Driver
+                            </th>
+                        </tr>
+
+                    </thead>
+                    @for(package of packages; track $index){
+                        <tbody>
+                            <tr>
+                                <td>
+                                    {{package._id}}
+                                </td>
+
+                                <td>
+                                    {{package.package_title}}
+                                </td>
+
+                                <td>
+                                    {{package.package_weight | kiloToGrams}}
+                                </td>
+
+                                <td>
+                                    {{package.package_destination}}
+                                </td>
+
+                                <td>
+                                    {{package.package_description}}
+                                </td>
+
+                                <td>
+                                    {{package.package_isAllocated}}
+                                </td>
+
+                                <td>
+                                    {{package.driver_id}}
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-danger" (click)="deletePackage(package._id)">X</button>
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-danger" (click)="getDriver(package.driver_id)">?</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+    }
+    @else {
+    <div class="container mt-6 py-5 col-md-5 text-center">
+        <div class="card">
+            <div class="card-body">
+                <h1>No Packages</h1>
+            </div>
+        </div>
+
+</div>
+    }
+    @if(showDriver == true){
+    <div>
+        @if(drivers.length > 0){
+        <div class="container mt-6 col-md-5 py-5">
+            <div class="card">
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Name 
+                                </th>
+                                <th>
+                                    Department
+                                </th>
+                                <th>
+                                    License
+                                </th>
+                                <th>
+                                    is Active?
+                                </th>
+                            </tr>
+                        </thead>
+
+                        @for(driver of filteredDrivers; track $index){
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        {{driver.driver_name | lowerToUppercasePipe}}
+                                    </td>
+
+                                    <td>
+                                        {{driver.driver_department}}
+                                    </td>
+
+                                    <td>
+                                        {{driver.driver_license}}
+                                    </td>
+
+                                    <td>
+                                        {{driver.driver_isActive}}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        }
+                    </table>
+                
+                </div>
+            
+            </div>
+        
+        </div>
+    }
+    @else {
+        <div class="container mt-6 py-5 text-center col-md-5">
+            <div class="card">
+                <div class="card-body">
+                    <h1>No Driver Assigned</h1>
+                </div>
+            </div>
+        </div>
+    }
+
+    
+    </div>
+}
+                
+    
+   
+    

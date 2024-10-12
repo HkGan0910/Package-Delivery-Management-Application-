@@ -1,0 +1,21 @@
+<div>
+    <div class="container mt-6 col-md-5 py-5">
+        <div class="card">
+            <div class="card-body">
+                <form>
+                    <label for="package">Package</label>
+                    <select class="form-control" id="_id" name="_id" [(ngModel)] = package._id>
+                    @for(package of packages; track $index){
+                        <option value="{{package._id}}">{{package.package_title}}</option>
+                    }
+                    </select>
+                    <div class="form-group my-2">
+                        <label for="destination">Destination</label>
+                        <input type="text" class="form-control" id="destination" name="destination" placeholder="Enter Destination" [(ngModel)]="package.package_destination">
+                    </div>
+                </form>
+                <button class="btn btn-primary mt-3" (click)="updatePackage(package._id,package.package_destination)">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>

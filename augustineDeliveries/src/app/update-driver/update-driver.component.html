@@ -1,0 +1,33 @@
+<div>
+    <div class="container mt-6 col-md-5 py-5">
+        <div class="card">
+            <div class="card-body">
+                <form>
+                    <label for="driver">Driver</label>
+                    <select class="form-control" id="driver" name="driver" [(ngModel)]="driver._id">
+                        @for(driver of drivers; track $index){
+                            <option value="{{driver._id}}">{{driver.driver_name}}</option>
+                        }
+                    </select>
+                
+                    <div class="form-group my-2">
+                        <label for="license">License</label>
+                        <input type="text" class="form-control" id="license" name="license" placeholder="Enter License" [(ngModel)]="driver.driver_license">
+                    </div>
+                    <div class="form-group my-2">
+                        <label for="department">Department</label>
+                        <select class="form-control" id="department" name="department" [(ngModel)]="driver.driver_department">
+                            <option value="Food">Food</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Electronic">Electronic</option>
+                        </select>
+                        </div>
+                    
+                        </form>
+
+                        <button class="btn btn-primary mt-3" (click)="updateDriver(driver._id,driver.driver_license,driver.driver_department)">Submit</button>
+
+                        
+
+        </div>
+</div>

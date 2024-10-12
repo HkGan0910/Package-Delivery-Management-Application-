@@ -1,0 +1,78 @@
+<div>
+    @if (drivers.length > 0) {
+        <div class="container mt-6 py-5">
+            <div class="card">
+                <div class="card-body">
+                     <table class="table">
+                      <thead>
+                            <tr>
+                             <th>
+                                  id
+                             </th>
+                             <th>
+                                  Driver id
+                             </th>
+                             <th>
+                                  Name
+                             </th>
+                             <th>
+                                  Department
+                             </th>
+                             <th>
+                                  License
+                             </th>
+                             <th>
+                                  is Active?
+                             </th>
+                             <th>
+                                  Delete
+                             </th>
+                            </tr>
+                      </thead>
+                      @for(driver of drivers; track $index){
+                            <tbody>
+                             <tr>
+                                  <td>
+                                        {{driver._id}}
+                                  </td>
+    
+                                  <td>
+                                        {{driver.driver_id}}
+                                  </td>
+    
+                                  <td>
+                                        {{driver.driver_name | lowerToUppercasePipe}}
+                                  </td>
+    
+                                  <td>
+                                        {{driver.driver_department}}
+                                  </td>
+    
+                                  <td>
+                                        {{driver.driver_license}}
+                                  </td>
+    
+                                  <td>
+                                        {{driver.driver_isActive}}
+                                  </td>
+    
+                                  <td>
+                                        <button class="btn btn-danger" (click)="deleteDriver(driver._id)">X</button>
+                                  </td>
+                             </tr>
+                            </tbody>
+                      }
+                     </table>
+                </div>
+            </div>
+        </div>
+    }
+    @else {
+        <div class="container mt-6 py-5 text-center col-md-5">
+            <div class="card">
+                <div class="card-body">
+                    <h2>No Drivers Found</h2>
+                </div>
+            </div>
+        </div>
+    }

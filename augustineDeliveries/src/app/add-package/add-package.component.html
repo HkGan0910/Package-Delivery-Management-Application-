@@ -1,0 +1,45 @@
+<div>
+    <div class="container mt-6 col-md-5 py-5">
+        <div class="card">
+            <div class="card-body">
+                <form>
+                <div class="form-group my-2">
+                    <label for="package_title">Package Title</label>
+                    <input type="text" class="form-control" id="package_title" [(ngModel)]="package.package_title" name="package_title" placeholder="Enter Package Title">
+                </div>
+                <div class="form-group my-2">
+                    <label for="description">Description</label>
+                    <div class="col-sm-15 input-group input-group-prepend">
+                        <textarea type="text" class="form-control" id="description" name="description" [(ngModel)]="package.package_description">
+                        </textarea>
+    
+                    </div>
+                </div>
+                <div class="form-group my-2">
+                    <label for="weight">Weight</label>
+                    <input type="text" class="form-control" id="weight" [(ngModel)]="package.package_weight" name="weight" placeholder="Enter Weight">
+                </div>
+                <div class="form-group my-2">
+                    <label for="destination">Destination</label>
+                    <input type="text" class="form-control" id="destination" [(ngModel)]="package.package_destination" name="destination" placeholder="Enter Destination">
+                </div>
+                <div class="form-group my-2">
+                    <label for="driver">Driver</label>
+                    <select class="form-control" id="_id" name="_id" [(ngModel)] = package.driver_id>
+                        @for(driver of drivers; track $index){
+                            <option value="{{driver._id}}">{{driver.driver_name}}</option>
+                        }
+                    </select>
+               </div>
+               <div class="form-group my-2">
+                    <label for="isAllocated">is Allocated?</label>
+                    
+                    <input class="form-check" type="checkbox" id="isAllocated" [(ngModel)]="package.package_isAllocated" name="isAllocated">
+                    
+               </div>
+                <button class="btn btn-primary mt-3" (click)="addPackage()">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
