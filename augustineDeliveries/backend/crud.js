@@ -57,4 +57,4 @@ async function saveCrudOpsToFirestore() {
  }
  }
 
- module.exports = {db,countCrudOperations, saveCrudOpsToFirestore, updateCrudOpsToFirestore};
+ module.exports = {db,countCrudOperations, saveCrudOpsToFirestore, updateCrudOpsToFirestore,admin};

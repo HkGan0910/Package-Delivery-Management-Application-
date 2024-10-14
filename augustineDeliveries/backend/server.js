@@ -6,8 +6,14 @@ const Package = require('./models/package');
 const { Server } = require('socket.io');
 const http = require('http');
 const {db,countCrudOperations} = require('./crud');
+const {translateText} = require('./translate');
+const {textTS,request,convertTextToSpeech} = require('./textToSpeech');
+const cors = require('cors');
+const {generateContent} = require('./genAI');
+const { auth } = require('firebase-admin');
+const User = require('./models/user');
+const { authenticate, saveAuthDetailsToFirestore } = require('./auth');
 const URL = 'mongodb://localhost:27017/augustineDeliveries';
-
 
 async function connectDB() {
     try{
@@ -27,9 +33,53 @@ const server = http.createServer(app);
 //socket.io server
 const io = new Server(server);
 
-// io.on('connection', (socket) => 
-//     socket.on("AUD-USD", (AUD)=> io.emit("USD", AUD * 0.67))
-// );
+//to allow cross-origin requests
+app.use(cors());
+
+//socket.io connection
+io.on('connection', (socket) => 
+    {
+       
+    socket.on("translate", async (text,target) => {
+        const translation = await translateText(text, target);
+        io.emit("translation", translation);
+
+    }
+
+    );
+
+    socket.on("textToSpeech",(text) => {
+        
+    console.log("Text to speech request received");
+    convertTextToSpeech(text);
+    io.emit("speech", `/output${text}.mp3`);
+
+    });
+
+    socket.on("calculateDistance", async (destination) => {
+        const prompt = `What is the distance between Melbourne, Australia and ${destination}?`;
+        console.log("Distance calculation request received");
+        const distance = await generateContent(prompt);
+        io.emit("distance-calculated", distance);
+    }
+    );
+
+    socket.on("login", async (data) => {
+        console.log("Login request received");
+        console.log(data.username,data.password);   
+        const result = await authenticate(data.username, data.password);
+        
+        console.log(result);
+        io.emit("authResult", result);
+    }
+    );
+
+   
+
+}
+
+);
+
 
 
 //to JSON data
@@ -39,6 +89,43 @@ app.use(express.static('../dist/augustine-deliveries/browser'));
 
 server.listen(8080);
 
+app.post('/api/signUp', async (req, res) => {
+    try {
+        console.log("POST Sign Up request received");
+        
+        const username = req.body.username;
+        const password = req.body.password;
+        const confirmPassword = req.body.confirmPassword;
+
+
+        if(password !== confirmPassword){
+            res.status(400).json({message: "Passwords do not match"});
+            console.log("Passwords do not match");
+            return;
+            
+        }
+        
+        const user = new User({
+            username: username,
+            password: password
+        });
+
+        await user.save();
+
+        
+        await saveAuthDetailsToFirestore(username, password);
+
+        res.status(200).json({message: "User created"});
+
+
+
+
+ 
+     } catch (error) {
+            res.status(400).json(error);
+     }
+}
+);
 
 //to get all Drivers
 app.get('/api/drivers', async (req, res) => {
@@ -226,6 +313,9 @@ app.get('/api/statistics', async (req, res) => {
     }
 }
 );
+
+
+
 
 
 
