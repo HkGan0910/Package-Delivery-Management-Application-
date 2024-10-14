@@ -1,0 +1,89 @@
+<div>
+    @if(drivers.length > 0){
+        
+        <div class="container mt-6 py-5">
+            <div class="container border bg-light ">
+                <h2 class="fs-3">
+                    Text to Speech Converter
+                </h2>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                     <table class="table">
+                      <thead>
+                            <tr>
+                             <th>
+                                  Driver id
+                             </th>
+                             <th>
+                                  Name
+                             </th>
+                             <th>
+                                  Department
+                             </th>
+                             <th>
+                                  License
+                             </th>
+                             <th>
+                                 Speech
+                             </th>
+                            </tr>
+                      </thead>
+                      @for(driver of drivers; track $index){
+                            <tbody>
+                             <tr>
+                                  <td>
+                                        {{driver.driver_id}}
+                                  </td>
+    
+                                  <td>
+                                        {{driver.driver_name}}
+                                  </td>
+    
+                                  <td>
+                                        {{driver.driver_department}}
+                                  </td>
+    
+                                  <td>
+                                        {{driver.driver_license}}
+                                  </td>
+    
+                                  <td>
+                                    <button class="btn btn-success" (click)="textToSpeech(driver.driver_license)">S</button>
+                                  </td>
+                             </tr>
+                            </tbody>
+                      }
+                     </table>
+                     <div>
+                        <h3>
+                            Text to Convert
+                        </h3>
+                        <textarea class="form-control" [(ngModel)]="textToConvert" rows="4" readonly>
+                            {{textToConvert}}
+                        </textarea>
+                    </div>
+                    @if(showSpeech == true){
+                        <div>
+                            <h3>
+                                Converted Speech
+                            </h3>
+                            <audio controls>
+                                <source src="{{speech}}" type="audio/mpeg">
+                                
+                            </audio>
+                        </div>
+                    }
+                </div>
+            </div>
+           
+
+        </div>
+
+    }
+    @else {
+        <div class="container mt-6 py-5 text-center col-md-5">
+            <h1>No drivers found</h1>
+        </div>
+    }
+</div>
