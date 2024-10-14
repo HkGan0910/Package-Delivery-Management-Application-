@@ -43,14 +43,28 @@
                     <a class="dropdown-item" routerLink="/update-package">Update Package</a>
                 </div>
             </li>
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown"  aria-expanded="false">
+                    Cloud Services
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" routerLink="/translate">Translate</a>
+                    <a class="dropdown-item" routerLink="/text-to-speech">Text 2 Speech</a>
+                    <a class="dropdown-item" routerLink="/distance-calculator">Generative AI</a>
+                </div>
+            </li>
             
             <li class="nav-item">
                 <a class="nav-link" routerLink="/statistics">Stats</a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/34482024/Gan/users/login">Login/Logout</a>
-            </li>
+           
+                
+                
+
+           
         </ul>
+        <button class="btn btn-primary float-right" routerLink="/login" (click)="logout()">Login/Logout</button>
     </div>
 </nav>
 
