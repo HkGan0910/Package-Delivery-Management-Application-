@@ -1,0 +1,141 @@
+<div>
+    @if(packages.length > 0){
+    <div class="container mt-6 py-5">
+        <div class="container border bg-light ">
+            <h2 class="fs-3">
+                Translate
+            </h2>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>
+                                id
+                            </th>
+                            <th>
+                                Title
+                            </th>
+                            <th>
+                                Weight
+                            </th>
+                            <th>
+                                Destination
+                            </th>
+                            <th>
+                                Description
+                            </th>
+                            <th>
+                                Translate
+                            </th>
+                        
+                        </tr>
+
+                    </thead>
+                    @for(package of packages; track $index){
+                        <tbody>
+                            <tr>
+                                <td>
+                                    {{package._id}}
+                                </td>
+
+                                <td>
+                                    {{package.package_title}}
+                                </td>
+
+                                <td>
+                                    {{package.package_weight}}
+                                </td>
+
+                                <td>
+                                    {{package.package_destination}}
+                                </td>
+
+                                <td>
+                                    {{package.package_description}}
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-success" (click)="translatePackage(package.package_description)">T</button>
+                                </td>
+
+                            </tr>
+                        </tbody>
+                    }
+                </table>
+                <h3>
+                    Target Language
+                </h3>
+                <div>
+                    <select class="form-control" [(ngModel)]="targetLanguage">
+                        <option value="es">Spanish</option>
+                        <option value="de">German</option>
+                        <option value="zh">Chinese</option>
+                    </select>
+                </div>
+                @if(showTranslatedText == true){
+                <div class="container mt-6 py-5 text-center">
+                        <div class="card">
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                Text
+                                            </th>
+                                            <th>
+                                                Target Language
+                                            </th>
+                                            <th>
+                                                Translation
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @for(translations of translatedTexts; track $index){
+                                    <tbody>
+                                        <tr>
+                                            
+                                            <td>
+                                                {{translations.text}}
+                                            </td>
+                                        
+                                            <td>
+                                                {{translations.language}}
+                                            </td>
+                                            <td>
+                                                {{translations.translation}}
+                                            </td>
+                                        
+                                        </tr>
+                                    </tbody>
+                                    }
+                                </table>
+                            </div>
+                        </div>
+                    
+                </div>
+            }
+
+            </div>
+            
+        </div>
+    </div>
+    }
+    @else {
+    <div class="container mt-6 py-5 col-md-5 text-center">
+        <div class="card">
+            <div class="card-body">
+                <h1>No Packages</h1>
+            </div>
+        </div>
+
+</div>
+    }
+   
+                
+    
+   
+    
