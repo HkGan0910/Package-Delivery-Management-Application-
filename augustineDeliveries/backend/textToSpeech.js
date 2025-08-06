@@ -34,7 +34,7 @@ client.synthesizeSpeech( request(text), (err, response) => {
 
   text = text.split(' ').join('');
   
-  let url = `/Users/ganhk/FIT2095-A3/Assignment-3/augustineDeliveries/dist/augustine-deliveries/browser/output${text}.mp3`;
+  let url = `/Users/ganhk/FIT2095-A3/Assignment-3/augustineDeliveries/dist/augustine-deliveries/output${text}.mp3`;
 
 
   // Write the binary audio content to a local file
